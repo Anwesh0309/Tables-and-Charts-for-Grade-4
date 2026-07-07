@@ -81,6 +81,8 @@ export default function Home() {
                 </div>
               </div>
               <div className="phase-connector">→</div>
+            </div>
+            <div className="journey-phases-row" style={{ marginTop: '0.5rem' }}>
               <div className="journey-phase">
                 <div className="journey-phase-icon play-icon">🎮</div>
                 <div className="journey-phase-text">
