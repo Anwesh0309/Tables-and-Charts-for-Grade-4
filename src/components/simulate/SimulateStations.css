@@ -1,0 +1,107 @@
+/* SimulateStations.css */
+
+.station-header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.station-title {
+  color: #fbbf24;
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.station-desc {
+  color: #cbd5e1;
+  font-size: 1rem;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.5rem;
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-table th {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fbbf24;
+  font-weight: bold;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Tally Table specific */
+.tally-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tally-board {
+  width: 100%;
+  max-width: 600px;
+}
+
+.interactive-row {
+  transition: background-color 0.2s ease;
+}
+
+.interactive-row:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.interactive-row.row-complete {
+  background: rgba(74, 222, 128, 0.1);
+}
+
+.interactive-row.row-active:active {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.tally-group {
+  display: inline-block;
+  margin-right: 5px;
+  color: #38bdf8;
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+.tally-remainder {
+  display: inline-block;
+  color: #38bdf8;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 1.2rem;
+}
+
+/* Bar Builder / Spot Error specific */
+.bar-builder-station, .spot-error-station {
+  width: 100%;
+}
+
+.interactive-bar:hover {
+  filter: brightness(1.1);
+}
+
+.error-bar-hover:hover {
+  background: #f87171 !important;
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}

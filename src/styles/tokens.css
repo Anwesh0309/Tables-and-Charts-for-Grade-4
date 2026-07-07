@@ -1,0 +1,36 @@
+:root {
+  /* Backgrounds - matching reference module */
+  --bg-gradient-start: #1a1140;
+  --bg-gradient-end: #2d1b69;
+  --card-bg: rgba(45, 27, 105, 0.55);
+  --card-border: rgba(255, 255, 255, 0.08);
+  
+  /* Accents */
+  --accent-gold: #ffb627;
+  --accent-gold-dark: #e69b0e;
+  --accent-green: #34d399;
+  --accent-red: #f43f5e;
+  --accent-blue: #38bdf8;
+  --accent-purple: #a78bfa;
+  
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-on-gold: #1a1140;
+  
+  /* Typography scale - EXTRA BOLD mandate */
+  --font-family: 'Nunito', 'Baloo 2', system-ui, sans-serif;
+  --fw-black: 900;
+  --fw-bold: 800;
+  --fw-semibold: 700;
+  --fs-hero: clamp(2rem, 4vw, 3rem);
+  --fs-h1: clamp(1.5rem, 3vw, 2.25rem);
+  --fs-h2: clamp(1.125rem, 2vw, 1.5rem);
+  --fs-body: clamp(1rem, 1.4vw, 1.25rem);
+  --fs-label: 0.875rem;
+  
+  /* Radii / shadow */
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --shadow-glow: 0 0 40px rgba(167, 139, 250, 0.15);
+}

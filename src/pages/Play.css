@@ -1,0 +1,165 @@
+.play-screen {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.play-content {
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 4rem;
+  padding-bottom: 2rem;
+}
+
+.play-header {
+  text-align: center;
+}
+
+.play-title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-black);
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.play-subtitle {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.worlds-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.world-card {
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  height: 100%;
+}
+
+.world-card:not(.locked) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.world-card:not(.locked):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 50px rgba(167, 139, 250, 0.3);
+}
+
+.world-card.locked {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.world-icon {
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.world-name {
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-primary);
+  text-align: center;
+  margin: 0;
+}
+
+.world-range {
+  font-size: 0.875rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.world-stars {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.star {
+  font-size: 1.25rem;
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+.star.filled {
+  opacity: 1;
+  filter: grayscale(0%);
+  animation: starPulse 0.6s ease;
+}
+
+@keyframes starPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.world-play-btn {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 20px;
+  background-color: #ec4899;
+  color: white;
+  margin-top: auto;
+}
+
+.world-lock {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 1200px) {
+  .worlds-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .play-screen {
+    padding: 1rem;
+  }
+
+  .worlds-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .world-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .world-icon {
+    font-size: 2.5rem;
+    width: 64px;
+    height: 64px;
+  }
+}

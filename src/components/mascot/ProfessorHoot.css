@@ -1,0 +1,74 @@
+.professor-hoot {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.hoot-avatar {
+  font-size: 3rem;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 182, 39, 0.3), rgba(255, 182, 39, 0.1));
+  border: 3px solid var(--accent-gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 4px 20px rgba(255, 182, 39, 0.3);
+}
+
+.professor-hoot.small .hoot-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+}
+
+.professor-hoot.large .hoot-avatar {
+  width: 80px;
+  height: 80px;
+  font-size: 4rem;
+}
+
+.hoot-speech-bubble {
+  flex: 1;
+  background: #eab308; /* Dark yellow */
+  color: #111111; /* Dark black */
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--accent-gold);
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hoot-speech-bubble::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 20px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent var(--accent-gold) transparent transparent;
+}
+
+.hoot-speech-bubble::after {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 22px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 8px 8px 0;
+  border-color: transparent #eab308 transparent transparent;
+}
+
+.hoot-speech-bubble p {
+  margin: 0;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: 1.6;
+  color: #111111;
+}

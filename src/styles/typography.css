@@ -1,0 +1,45 @@
+/* High-contrast, bold typography for young readers */
+
+h1, h2, h3, .heading {
+  font-weight: var(--fw-black);
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: var(--fs-hero);
+}
+
+h2 {
+  font-size: var(--fs-h1);
+}
+
+h3 {
+  font-size: var(--fs-h2);
+}
+
+.narration-text, .question-text, .instruction-text {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.number-display, .answer-number {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-black);
+  color: var(--accent-gold);
+}
+
+.label-text {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.button-text {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}

@@ -1,0 +1,240 @@
+.home-screen {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #1A1344 0%, #291C61 50%, #17113A 100%);
+}
+
+.close-button {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.2);
+  border: none;
+  color: #38bdf8;
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.close-button:hover {
+  background: rgba(56, 189, 248, 0.4);
+}
+
+.home-content {
+  max-width: 900px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeIn 0.6s ease;
+}
+
+.curriculum-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #e2e8f0;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.home-title {
+  text-align: center;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.1;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #ff6b6b;
+}
+
+.title-accent {
+  color: #fbbf24;
+}
+
+.mascot-greeting {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+  margin-top: 0;
+}
+
+.home-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-align: center;
+  max-width: 650px;
+  line-height: 1.4;
+  margin: 0.5rem 0;
+}
+
+.journey-panel {
+  width: 100%;
+  max-width: 800px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.journey-panel-title {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #fbbf24;
+  text-align: center;
+  letter-spacing: 0.15em;
+  margin: 0 0 1rem 0;
+  text-transform: uppercase;
+}
+
+.journey-phases-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.journey-phases-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+}
+
+.journey-phase {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+}
+
+.journey-phase-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.wonder-icon { background: rgba(56, 189, 248, 0.2); border: 2px solid #38bdf8; }
+.story-icon { background: rgba(255, 255, 255, 0.8); font-size: 1.2rem; }
+.simulate-icon { background: rgba(167, 139, 250, 0.2); }
+.play-icon { background: rgba(167, 139, 250, 0.2); }
+.reflect-icon { background: rgba(167, 139, 250, 0.2); }
+
+.journey-phase-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.phase-name {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.phase-desc {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.phase-connector {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 1.2rem;
+}
+
+.home-cta {
+  background: #fbbf24;
+  color: #1e293b;
+  font-size: 1.25rem;
+  font-weight: bold;
+  padding: 1rem 3rem;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+  transition: all 0.3s ease;
+  margin: 0.5rem 0;
+}
+
+.home-cta:hover {
+  transform: translateY(-2px);
+  background: #f59e0b;
+}
+
+.home-features {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  max-width: 180px;
+}
+
+.hidden-mobile {
+  display: flex;
+}
+
+.feature-icon {
+  width: 48px;
+  height: 48px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+@media (max-width: 768px) {
+  .home-title {
+    font-size: 2.5rem;
+  }
+  .journey-phases-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .phase-connector {
+    display: none;
+  }
+  .home-features {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+

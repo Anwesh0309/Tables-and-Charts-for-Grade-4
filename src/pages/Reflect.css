@@ -1,0 +1,249 @@
+.reflect-screen {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+  position: relative;
+}
+
+.reflect-content {
+  max-width: 700px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 3rem 2.5rem;
+  margin-top: 5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  opacity: 0;
+  animation: confettiFall 3s ease-in-out infinite;
+}
+
+@keyframes confettiFall {
+  0% {
+    top: -20px;
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+    transform: rotate(360deg);
+  }
+}
+
+.reflect-trophy {
+  font-size: 4rem;
+  animation: trophyBounce 1s ease infinite;
+}
+
+@keyframes trophyBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.reflect-title {
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-black);
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+}
+
+.reflect-subtitle {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: center;
+}
+
+.progress-ring-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+}
+
+.progress-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--accent-gold);
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transition: stroke-dashoffset 1s ease;
+}
+
+.progress-percentage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.percentage-number {
+  font-size: 2.5rem;
+  font-weight: var(--fw-black);
+  color: var(--accent-gold);
+}
+
+.percentage-label {
+  font-size: 0.875rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-secondary);
+}
+
+.reflect-stars {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.reflect-star {
+  font-size: 2.5rem;
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+.reflect-star.filled {
+  opacity: 1;
+  filter: grayscale(0%);
+  animation: starPulse 1s ease;
+}
+
+.reflect-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.stat-chip {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stat-number {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-black);
+  color: var(--accent-gold);
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.world-breakdown {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.world-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-md);
+}
+
+.world-row-icon {
+  font-size: 1.5rem;
+}
+
+.world-row-name {
+  flex: 1;
+  font-size: 0.875rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.world-row-stars {
+  display: flex;
+  gap: 0.125rem;
+}
+
+.mini-star {
+  font-size: 0.875rem;
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+.mini-star.filled {
+  opacity: 1;
+  filter: grayscale(0%);
+}
+
+.reflect-mascot {
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.reflect-actions {
+  display: flex;
+  gap: 1rem;
+  width: 100%;
+}
+
+.reflect-actions .btn {
+  flex: 1;
+}
+
+@media (max-width: 768px) {
+  .reflect-content {
+    padding: 2rem 1.5rem;
+  }
+
+  .reflect-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .progress-ring-container {
+    width: 150px;
+    height: 150px;
+  }
+
+  .percentage-number {
+    font-size: 2rem;
+  }
+}
