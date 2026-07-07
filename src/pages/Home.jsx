@@ -33,18 +33,24 @@ export default function Home() {
         </div>
 
         <h1 className="home-title">
-          Tables and Charts
+          <span className="title-orange">Tables</span> <span className="title-white">and</span> <span className="title-yellow">Charts</span>
         </h1>
 
-        <div className="mascot-greeting">
-          <ProfessorHoot 
-            message="Ready for a number adventure? 🎉"
-            size="large"
-          />
+        <p className="home-subtitle">
+          Data Detectives • Equal Groups Adventure
+        </p>
+
+        <div className="mascot-section">
+          <div className="mascot-circle">
+            <ProfessorHoot size="small" />
+          </div>
+          <div className="speech-bubble">
+            <p>Ready for a number adventure? 🎉</p>
+          </div>
         </div>
 
-        <p className="home-subtitle">
-          Learn to split numbers into <strong style={{color: '#fbbf24'}}>equal groups</strong>, connect division to multiplication, and master facts for ÷2, ÷3, ÷4, ÷5, and ÷10!
+        <p className="home-description">
+          Learn to split numbers into <strong style={{color: '#ffb627'}}>equal groups</strong>, connect division to multiplication, and master facts for ÷2, ÷3, ÷4, ÷5, and ÷10!
         </p>
 
         <div className="journey-panel card">
