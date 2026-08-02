@@ -67,15 +67,6 @@ export default function Play() {
             );
           })}
         </div>
-
-        {state.worlds.every(world => world.attempts > 0) && (
-          <button 
-            className="btn btn-secondary"
-            onClick={() => navigate('/reflect')}
-          >
-            Continue to Reflect →
-          </button>
-        )}
       </div>
     </div>
   );
