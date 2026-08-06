@@ -1,15 +1,16 @@
 .mute-button {
-  position: fixed;
-  top: 1.5rem;
-  right: 1.5rem;
+  position: relative;
+  top: auto;
+  right: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  background: rgba(26, 17, 64, 0.8);
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  background: rgba(15, 10, 42, 0.6);
   backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 182, 39, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
   color: var(--accent-gold);
   font-size: 0.875rem;
@@ -17,7 +18,8 @@
   font-family: var(--font-family);
   cursor: pointer;
   transition: all 0.3s ease;
-  z-index: 100;
+  z-index: 1000;
+  flex-shrink: 0;
 }
 
 .mute-button:hover {
@@ -34,7 +36,5 @@
   .mute-button {
     width: 40px;
     height: 40px;
-    top: 1rem;
-    right: 1rem;
   }
 }

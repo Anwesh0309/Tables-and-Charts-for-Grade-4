@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useJourney } from '../state/JourneyContext';
 import PhaseNavBar from '../components/layout/PhaseNavBar';
+import HomeButton from '../components/layout/HomeButton';
 import ProfessorHoot from '../components/mascot/ProfessorHoot';
 import { audioEngine, celebrate } from '../utils/audio';
 import './Reflect.css';
@@ -51,9 +52,8 @@ export default function Reflect() {
 
   return (
     <div className="reflect-screen">
-      <div className="phase-nav-container">
-        <PhaseNavBar currentPhase="reflect" phaseStatus={state.phaseStatus} />
-      </div>
+      <HomeButton />
+      <PhaseNavBar currentPhase="reflect" phaseStatus={state.phaseStatus} />
 
       <div className="reflect-content card">
         <div className="confetti-container">

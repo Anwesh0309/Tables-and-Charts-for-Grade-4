@@ -31,9 +31,7 @@ export default function Wonder() {
   return (
     <div className="wonder-screen">
       <HomeButton />
-      <div className="phase-nav-container">
-        <PhaseNavBar currentPhase="wonder" phaseStatus={state.phaseStatus} />
-      </div>
+      <PhaseNavBar currentPhase="wonder" phaseStatus={state.phaseStatus} />
 
       <div className="wonder-content">
         <ProfessorHoot message="Hmm... I wonder... 🤔" size="medium" />

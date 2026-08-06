@@ -50,9 +50,7 @@ export default function Simulate() {
   return (
     <div className="simulate-screen">
       <HomeButton />
-      <div className="phase-nav-container">
-        <PhaseNavBar currentPhase="simulate" phaseStatus={state.phaseStatus} />
-      </div>
+      <PhaseNavBar currentPhase="simulate" phaseStatus={state.phaseStatus} />
 
       <div className="simulate-content">
         <div className="simulate-header">
@@ -61,20 +59,16 @@ export default function Simulate() {
         </div>
 
         <div className="station-tabs">
-          {stations.map((station, index) => {
-            const isUnlocked = index === 0 || completedStations.includes(stations[index - 1].id);
-            return (
-              <button
-                key={station.id}
-                className={`station-tab ${activeStation === station.id ? 'active' : ''} ${!isUnlocked ? 'locked' : ''}`}
-                onClick={() => isUnlocked && setActiveStation(station.id)}
-                disabled={!isUnlocked}
-              >
-                <span className="station-icon">{station.icon}</span>
-                <span className="station-label">{station.label}</span>
-              </button>
-            );
-          })}
+          {stations.map((station) => (
+            <button
+              key={station.id}
+              className={`station-tab ${activeStation === station.id ? 'active' : ''}`}
+              onClick={() => setActiveStation(station.id)}
+            >
+              <span className="station-icon">{station.icon}</span>
+              <span className="station-label">{station.label}</span>
+            </button>
+          ))}
         </div>
 
         <div className="station-container card">

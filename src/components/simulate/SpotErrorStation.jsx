@@ -97,46 +97,186 @@ export default function SpotErrorStation({ onComplete }) {
           </table>
         </div>
 
-        <div className="graph-panel" style={{flex: 2, background: 'rgba(255,255,255,0.05)', padding: '2rem', borderRadius: '16px', position: 'relative', height: '300px', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-around'}}>
-          
-          {/* Y Axis Grid */}
-          <div className="grid-lines" style={{position: 'absolute', top: 0, left: 0, right: 0, bottom: '40px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', zIndex: 0, paddingLeft: '30px', pointerEvents: 'none'}}>
-            {[14, 12, 10, 8, 6, 4, 2, 0].map(val => (
-              <div key={val} style={{borderBottom: '1px solid rgba(255,255,255,0.1)', height: 0, position: 'relative'}}>
-                <span style={{position: 'absolute', left: '-25px', top: '-10px', fontSize: '0.8rem', color: '#94a3b8'}}>{val}</span>
-              </div>
-            ))}
+        <div className="graph-panel" style={{
+          flex: 2,
+          background: 'rgba(255, 255, 255, 0.05)',
+          padding: '1.5rem',
+          borderRadius: '16px',
+          display: 'flex',
+          height: '320px',
+          boxSizing: 'border-box'
+        }}>
+          {/* Y Axis Column */}
+          <div style={{
+            width: '45px',
+            display: 'flex',
+            flexDirection: 'column',
+            height: '100%',
+            paddingBottom: '35px',
+            boxSizing: 'border-box'
+          }}>
+            <div style={{
+              flex: 1,
+              position: 'relative',
+              color: '#94a3b8',
+              fontSize: '0.8rem',
+              fontWeight: '600'
+            }}>
+              {[14, 12, 10, 8, 6, 4, 2, 0].map(val => {
+                const bottomPercent = (val / 14) * 100;
+                return (
+                  <span 
+                    key={val} 
+                    style={{
+                      position: 'absolute',
+                      bottom: `${bottomPercent}%`,
+                      right: '8px',
+                      transform: 'translateY(50%)',
+                      lineHeight: 1
+                    }}
+                  >
+                    {val}
+                  </span>
+                );
+              })}
+            </div>
           </div>
 
-          {/* Bars */}
-          {Object.keys(graphData).map(item => {
-            const heightPercent = (graphData[item] / 14) * 100;
-            const isErrorBar = item === errorItem && !foundError;
-            return (
-              <div 
-                key={item}
-                className="interactive-bar-container"
-                style={{display: 'flex', flexDirection: 'column', alignItems: 'center', zIndex: 1, height: 'calc(100% - 40px)', justifyContent: 'flex-end', width: '60px'}}
-              >
-                <div 
-                  className={`interactive-bar ${isErrorBar ? 'error-bar-hover' : ''}`}
-                  onClick={() => handleBarClick(item)}
-                  style={{
-                    width: '100%', 
-                    height: `${heightPercent}%`, 
-                    background: foundError ? '#4ade80' : '#38bdf8', 
-                    borderRadius: '4px 4px 0 0',
-                    transition: 'all 0.5s bounce',
-                    cursor: foundError ? 'default' : 'pointer',
-                    boxShadow: '0 0 10px rgba(0,0,0,0.2)'
-                  }}
-                >
-                  <span style={{color: '#1e293b', fontWeight: 'bold', display: 'block', textAlign: 'center', marginTop: '5px'}}>{graphData[item]}</span>
-                </div>
-                <div className="bar-label" style={{marginTop: '10px', fontWeight: 'bold', color: '#e2e8f0'}}>{item}</div>
-              </div>
-            );
-          })}
+          {/* Main Chart Body (Plot Area + Gridlines + Columns) */}
+          <div style={{
+            flex: 1,
+            position: 'relative',
+            height: '100%',
+            display: 'flex',
+            flexDirection: 'column'
+          }}>
+
+            {/* Background Horizontal Gridlines */}
+            <div style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: '35px',
+              borderLeft: '2px solid rgba(255, 255, 255, 0.2)',
+              borderBottom: '2px solid rgba(255, 255, 255, 0.2)',
+              pointerEvents: 'none'
+            }}>
+              {[14, 12, 10, 8, 6, 4, 2, 0].map(val => {
+                const bottomPercent = (val / 14) * 100;
+                return (
+                  <div
+                    key={val}
+                    style={{
+                      position: 'absolute',
+                      bottom: `${bottomPercent}%`,
+                      left: 0,
+                      right: 0,
+                      borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
+                    }}
+                  />
+                );
+              })}
+            </div>
+
+            {/* Equal Columns (Each column contains Plot Slot + Name Label) */}
+            <div style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              display: 'grid',
+              gridTemplateColumns: `repeat(${Object.keys(graphData).length}, 1fr)`,
+              zIndex: 1
+            }}>
+              {Object.keys(graphData).map(item => {
+                const heightPercent = (graphData[item] / 14) * 100;
+                const isErrorBar = item === errorItem && !foundError;
+                return (
+                  <div 
+                    key={item}
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      height: '100%',
+                      width: '100%'
+                    }}
+                  >
+                    {/* Unified Bar + Label Column Wrapper (Enforces exact same width for bar & label) */}
+                    <div style={{
+                      width: '65px',
+                      maxWidth: '85%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      height: '100%'
+                    }}>
+                      {/* Plot Slot for Bar */}
+                      <div 
+                        className="interactive-bar-container"
+                        style={{
+                          flex: 1,
+                          width: '100%',
+                          position: 'relative'
+                        }}
+                      >
+                        {/* Bar */}
+                        <div 
+                          className={`interactive-bar ${isErrorBar ? 'error-bar-hover' : ''}`}
+                          onClick={() => handleBarClick(item)}
+                          style={{
+                            position: 'absolute',
+                            bottom: 0,
+                            left: 0,
+                            right: 0,
+                            height: `${heightPercent}%`, 
+                            background: foundError ? '#4ade80' : '#38bdf8', 
+                            borderRadius: '6px 6px 0 0',
+                            transition: 'height 0.5s ease, background-color 0.5s ease',
+                            cursor: foundError ? 'default' : 'pointer',
+                            boxShadow: '0 0 10px rgba(0,0,0,0.2)',
+                            display: 'flex',
+                            justify: 'center',
+                            alignItems: 'flex-start',
+                            overflow: 'hidden'
+                          }}
+                        >
+                          <span style={{
+                            color: '#1e293b', 
+                            fontWeight: 'bold', 
+                            fontSize: '0.9rem', 
+                            marginTop: '4px'
+                          }}>
+                            {graphData[item]}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Name Label Directly Underneath Bar */}
+                      <div style={{
+                        height: '35px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justify: 'center',
+                        fontWeight: 'bold',
+                        color: '#e2e8f0',
+                        fontSize: '0.95rem',
+                        textAlign: 'center',
+                        width: '100%',
+                        whiteSpace: 'nowrap'
+                      }}>
+                        {item}
+                      </div>
+                    </div>
+
+                  </div>
+                );
+              })}
+            </div>
+
+          </div>
         </div>
       </div>
 

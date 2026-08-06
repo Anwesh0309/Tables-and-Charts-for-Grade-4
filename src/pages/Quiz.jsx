@@ -99,9 +99,7 @@ export default function Quiz() {
   return (
     <div className="quiz-screen">
       <HomeButton />
-      <div className="phase-nav-container" style={{ position: 'absolute', top: '1rem', width: '100%', zIndex: 10 }}>
-        <PhaseNavBar currentPhase="play" phaseStatus={state.phaseStatus} />
-      </div>
+      <PhaseNavBar currentPhase="play" phaseStatus={state.phaseStatus} />
 
       <div className="quiz-hud" style={{ marginTop: '3rem' }}>
         <div className="hud-left">

@@ -56,9 +56,7 @@ export default function Story() {
   return (
     <div className="story-screen">
       <HomeButton />
-      <div className="phase-nav-container">
-        <PhaseNavBar currentPhase="story" phaseStatus={state.phaseStatus} />
-      </div>
+      <PhaseNavBar currentPhase="story" phaseStatus={state.phaseStatus} />
 
       <div className="story-content">
 

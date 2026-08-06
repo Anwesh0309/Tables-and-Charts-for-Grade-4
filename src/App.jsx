@@ -15,7 +15,6 @@ function App() {
   return (
     <JourneyProvider>
       <BrowserRouter>
-        <MuteButton />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/wonder" element={<Wonder />} />
